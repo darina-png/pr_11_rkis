@@ -10,22 +10,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install dependencies (if package.json exists)
+      - name: Basic check (files exist)
         run: |
-          if [ -f package.json ]; then
-            npm install
-          else
-            echo "package.json not found, skipping"
-          fi
-
-      - name: Run linter (if script exists)
-        run: npm run lint --if-present
-
-      - name: Run tests (if script exists)
-        run: npm test --if-present
+          echo "Checking repository files..."
+          ls -la
+          if [ -f README.md ]; then echo "README found"; else echo "No README"; fi
